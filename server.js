@@ -1,18 +1,17 @@
 // استيراد مكتبة Express
 const express = require('express');
 const app = express();
-// ***********************************************
-// تحديد المنفذ: نستخدم المنفذ المُحدد من البيئة (process.env.PORT) أو نعود إلى 5000 محلياً.
-const PORT = process.env.PORT || 5000;
-// ***********************************************
+// لم يعد هذا السطر ضرورياً لـ Vercel، لكن سنتركه للاختبار المحلي
+const PORT = process.env.PORT || 5000; 
 
 // إعداد قراءة بيانات الطلبات (Body Parsing)
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true })); 
 
 // 1. الرابط الافتراضي (للتأكد من أن الخادم يعمل)
+// الرابط: /
 app.get('/', (req, res) => {
-    res.send('The Face Verification Server is running and ready for API calls!');
+    res.send('The Face Verification Server is running and ready for Vercel deployment!');
 });
 
 // 2. نقطة النهاية (API Endpoint) للتحقق من الوجه
@@ -37,8 +36,16 @@ app.post('/api/verify-face', (req, res) => {
     console.log('-------------------------------------------');
 });
 
-// بدء تشغيل الخادم
-app.listen(PORT, () => {
-    console.log(`Server is running on: http://localhost:${PORT}`);
-    console.log(`الخادم يعمل على المنفذ: ${PORT}`);
-});
+// *************************************************************
+// التغيير الحاسم لـ Vercel:
+// تصدير تطبيق Express بدلاً من تشغيله
+// *************************************************************
+// إذا كنت تختبر محلياً بـ (node server.js)
+if (process.env.NODE_ENV !== 'production') {
+  app.listen(PORT, () => {
+      console.log(`Server is running locally on: http://localhost:${PORT}`);
+  });
+}
+
+// التصدير الرئيسي لـ Vercel
+module.exports = app;
