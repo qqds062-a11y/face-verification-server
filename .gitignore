@@ -1,0 +1,8 @@
+# Dependencies (الاعتماديات)
+/node_modules
+/package-lock.json
+
+# Logs and build files (ملفات البناء)
+/dist
+/build
+/logs
