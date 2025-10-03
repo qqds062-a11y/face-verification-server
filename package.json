@@ -10,6 +10,9 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "express": "^5.1.0"
+    "@tensorflow/tfjs-node": "^3.21.1",
+    "canvas": "^2.11.2",
+    "express": "^5.1.0",
+    "face-api.js": "^0.22.2"
   }
 }
