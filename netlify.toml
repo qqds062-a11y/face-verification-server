@@ -1,0 +1,18 @@
+# Netlify Configuration File
+
+[build]
+  # أمر البناء (تثبيت الحزم)
+  command = "npm install"
+  # لا نحتاج لمجلد بناء لأنه Serverless
+
+[functions]
+  # تحديد المسار الذي ستقوم فيه Netlify بالبحث عن ملفات الدوال
+  # سنستخدم المسار الافتراضي (netlify/functions)
+  directory = "netlify/functions"
+  
+# هذا الجزء يقوم بإعادة توجيه (Redirect) كل الطلبات التي تصل إلى الخادم
+# إلى ملف الدالة الخاص بنا (والذي سنسميه api.js).
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
